@@ -104,7 +104,11 @@ echo "[+] Kernel Image successfully built: $(ls -lh "${OUT_DIR}/arch/arm64/boot/
 echo "[3/3] Packaging boot_lineage_ksu.img via AIK..."
 mkdir -p "${ROOT_DIR}/prebuilts"
 cp "${OUT_DIR}/arch/arm64/boot/Image" "${AIK_DIR}/split_img/boot.img-kernel"
-echo -n "SRPSD23C002KU" > "${AIK_DIR}/split_img/boot.img-board"
+if [ "${DEVICE}" = "d1x" ]; then
+    echo -n "" > "${AIK_DIR}/split_img/boot.img-board"
+else
+    echo -n "SRPSD23C002KU" > "${AIK_DIR}/split_img/boot.img-board"
+fi
 echo -n "0x01000000" > "${AIK_DIR}/split_img/boot.img-ramdisk_offset"
 echo -n "androidboot.super_partition=system androidboot.mode=normal" > "${AIK_DIR}/split_img/boot.img-cmdline"
 cd "${AIK_DIR}"
