@@ -1,0 +1,2571 @@
+==========================================================
+=== Building LineageOS 23.2 Kernel for d2x ===
+    Target Root Engine: KernelSU-Next (latest)
+    Attribution: Created by Antigravity & Q.S@RDOR
+==========================================================
+[*] Configuring KernelSU-Next revision for: latest...
+[+] Selecting verified stable upstream legacy KernelSU-Next (0b17f242)...
+HEAD is now at 0b17f242 Add module preinit: run actions before SELinux policy loads (tiann/KernelSU#3907)
+[+] KernelSU-Next active revision: v3.4.0-legacy-21-g0b17f242
+[*] Applying KernelSU-Next Clang 24 compatibility patch...
+patching file kernel/feature/selinux_hide.c
+Hunk #1 FAILED at 24.
+Hunk #2 succeeded at 417 (offset -1 lines).
+1 out of 2 hunks FAILED -- saving rejects to file kernel/feature/selinux_hide.c.rej
+patching file kernel/supercall/supercall.c
+[1/3] Generating defconfig (exynos9820-d2x_defconfig)...
+make[1]: Entering directory '/root/lineage_kernel_9820/out'
+  GEN     ./Makefile
+#
+# configuration written to .config
+#
+make[1]: Leaving directory '/root/lineage_kernel_9820/out'
+CONFIG_KSU=y
+CONFIG_KSU_MANUAL_HOOK=y
+[2/3] Compiling kernel Image with 16 cores...
+make[1]: Entering directory '/root/lineage_kernel_9820/out'
+  GEN     ./Makefile
+scripts/kconfig/conf  --silentoldconfig Kconfig
+  CHK     include/config/kernel.release
+  GEN     ./Makefile
+  CHK     include/generated/uapi/linux/version.h
+  CHK     include/generated/utsrelease.h
+../drivers/kernelsu/Kbuild:105: -- KernelSU: ./usr/include not found, preinit disabled
+-- KernelSU-Next Git repo detected at: /root/lineage_kernel_9820/KernelSU-Next
+-- KernelSU-Next version: 33315
+-- KernelSU-Next tag: v3.4.0-legacy
+-- KernelSU-Next Manager signature size: 0x3e6
+-- KernelSU-Next Manager signature hash: 79e590113c4c4c0c222978e413a5faa801666957b1212a328e46c00c69821bf7
+-- KernelSU-Next: Hook mode: Manual
+  Using .. as source for kernel
+  CHK     scripts/mod/devicetable-offsets.h
+  CHK     include/generated/timeconst.h
+  CHK     include/generated/bounds.h
+  CHK     include/generated/asm-offsets.h
+  CALL    ../scripts/checksyscalls.sh
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CHK     include/generated/compile.h
+  CC      fs/exec.o
+  CC      fs/namei.o
+  CC      fs/fcntl.o
+  CC      fs/ioctl.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/readdir.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/select.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  MK_FW   firmware/tsp_sec/y771_d1.bin.gen.S
+  MK_FW   firmware/tsp_sec/y771_d2.bin.gen.S
+  MK_FW   firmware/tsp_sec/y771_d1_bringup.bin.gen.S
+  MK_FW   firmware/tsp_sec/y771_davinci_bringup.bin.gen.S
+  MK_FW   firmware/tsp_sec/y771_davinci_bringup2nd.bin.gen.S
+  AS      arch/arm64/lib/bitops.o
+  MK_FW   firmware/epen/w9020_d2.fw.gen.S
+  MK_FW   firmware/epen/w9020_d1.fw.gen.S
+  MK_FW   firmware/epen/w9020_d1_bringup.fw.gen.S
+  MK_FW   firmware/key_stm/fsr1ad04_davinci.fw.gen.S
+  MK_FW   firmware/key_stm/fsr1ad04_d2_dv2.fw.gen.S
+  MK_FW   firmware/key_stm/fsr1ad04_d1.fw.gen.S
+  CC      net/socket.o
+  MK_FW   firmware/key_stm/fsr1ad04_d2.fw.gen.S
+  MK_FW   firmware/key_stm/fsr1ad04_davinci_dv1.fw.gen.S
+  MK_FW   firmware/key_stm/fsr1ad04_d1_dv1.fw.gen.S
+  MK_FW   firmware/key_stm/fsr1ad04_d1_dv2.fw.gen.S
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  MK_FW   firmware/mfc/mfc_fw_flash.bin.gen.S
+  MK_FW   firmware/mfc/mfc_fw_flash_lsi.bin.gen.S
+  MK_FW   firmware/mfc/mfc_fw_flash_s2miw04.bin.gen.S
+  AS      firmware/tsp_sec/y771_d1.bin.gen.o
+  AS      arch/arm64/lib/clear_page.o
+  AS      arch/arm64/lib/clear_user.o
+  AS      firmware/tsp_sec/y771_d2.bin.gen.o
+  AS      arch/arm64/lib/copy_from_user.o
+  AS      firmware/tsp_sec/y771_d1_bringup.bin.gen.o
+  CC      fs/dcache.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AS      arch/arm64/lib/copy_in_user.o
+  AS      firmware/tsp_sec/y771_davinci_bringup.bin.gen.o
+  AS      arch/arm64/lib/copy_page.o
+  AS      arch/arm64/lib/copy_to_user.o
+  AS      firmware/tsp_sec/y771_davinci_bringup2nd.bin.gen.o
+  CC      arch/arm64/lib/delay.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AS      firmware/epen/w9020_d2.fw.gen.o
+  AS      firmware/epen/w9020_d1.fw.gen.o
+  CC      lib/lockref.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/bcd.o
+  AS      firmware/epen/w9020_d1_bringup.fw.gen.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AS      firmware/key_stm/fsr1ad04_davinci.fw.gen.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AS      firmware/key_stm/fsr1ad04_d2_dv2.fw.gen.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AS      firmware/key_stm/fsr1ad04_d1.fw.gen.o
+  AR      virt/lib/built-in.o
+  AS      firmware/key_stm/fsr1ad04_d2.fw.gen.o
+  AR      virt/built-in.o
+  CC      fs/inode.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/div64.o
+  AS      firmware/key_stm/fsr1ad04_davinci_dv1.fw.gen.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AS      arch/arm64/lib/memchr.o
+  AS      arch/arm64/lib/memcmp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AS      firmware/key_stm/fsr1ad04_d1_dv1.fw.gen.o
+  AS      arch/arm64/lib/memcpy.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AS      firmware/key_stm/fsr1ad04_d1_dv2.fw.gen.o
+  DTC     arch/arm64/boot/dts/exynos/exynos9820.dtb
+  AS      arch/arm64/lib/memmove.o
+  AS      firmware/mfc/mfc_fw_flash.bin.gen.o
+  CC      lib/sort.o
+  AS      arch/arm64/lib/memset.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AS      arch/arm64/lib/strchr.o
+  AS      firmware/mfc/mfc_fw_flash_lsi.bin.gen.o
+  AS      firmware/mfc/mfc_fw_flash_s2miw04.bin.gen.o
+  AS      arch/arm64/lib/strcmp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AS      arch/arm64/lib/strlen.o
+  AR      net/802/built-in.o
+  AR      firmware/built-in.o
+  CC      lib/parser.o
+  CC      lib/debug_locks.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AS      arch/arm64/lib/strncmp.o
+  AS      arch/arm64/lib/strnlen.o
+  CC      net/bpf/test_run.o
+  CC      net/bluetooth/af_bluetooth.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AS      arch/arm64/lib/strrchr.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/attr.o
+  AR      arch/arm64/lib/lib.a
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  EXPORTS arch/arm64/lib/lib-ksyms.o
+  DTC     arch/arm64/boot/dts/exynos/exynos9825-r.dtb
+  AR      arch/arm64/lib/built-in.o
+  CC      fs/bad_inode.o
+  CC      lib/random32.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/bust_spinlocks.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/bluetooth/hci_core.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/file.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond0lte_eur_open_24.dtbo
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond0lte_eur_open_22.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/kasprintf.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/filesystems.o
+  CC      fs/namespace.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/seq_file.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/bpf/built-in.o
+  CC      lib/bitmap.o
+  CC      fs/xattr.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond0lte_eur_open_19.dtbo
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond0lte_eur_open_18.dtbo
+  GZIP    kernel/config_data.gz
+  CC      fs/libfs.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/sock.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CHK     kernel/config_data.h
+  CC      net/bluetooth/hci_conn.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/bluetooth/hci_event.o
+  CC      net/bluetooth/mgmt.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond0lte_eur_open_17.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ethernet/eth.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/scatterlist.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/gcd.o
+  CC      fs/fs-writeback.o
+  CC      fs/pnode.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond0lte_eur_open_20.dtbo
+  CC      lib/lcm.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/splice.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/sync.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/list_sort.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/bluetooth/hci_sock.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/utimes.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/uuid.o
+  CC      fs/stack.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond0lte_eur_open_25.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond1lte_eur_open_18.dtbo
+  CC      net/bluetooth/hci_sysfs.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/flex_array.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond1lte_eur_open_19.dtbo
+  CC      net/bluetooth/l2cap_core.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/fs_struct.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/statfs.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond1lte_eur_open_20.dtbo
+  AR      net/ethernet/built-in.o
+  CC      net/bluetooth/l2cap_sock.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/iov_iter.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/bluetooth/smp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/bluetooth/lib.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/route.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/af_inet6.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/request_sock.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/inetpeer.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond1lte_eur_open_26.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/protocol.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/anycast.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/fs_pin.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/nsfs.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/clz_ctz.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/ip_input.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond1lte_eur_open_21.dtbo
+  CC      fs/buffer.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond1lte_eur_open_23.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/skbuff.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/datagram.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/stream.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/scm.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/bsearch.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond1lte_eur_open_24.dtbo
+  CC      net/bluetooth/ecdh_helper.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond1lte_eur_open_17.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/ip_fragment.o
+  CC      net/ipv4/ip_forward.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/ip6_output.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/bluetooth/hci_request.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond1lte_eur_open_22.dtbo
+  CC      lib/find_bit.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/ip_options.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/ip6_input.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/llist.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/addrconf.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/memweight.o
+  CC      net/ipv6/addrlabel.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/key/af_key.o
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond2lte_eur_open_16.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/kfifo.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/percpu-refcount.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/block_dev.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/direct-io.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/ip_output.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/ip_sockglue.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond2lte_eur_open_17.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/inet_hashtables.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/inet_timewait_sock.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+../drivers/kernelsu/Kbuild:105: -- KernelSU: ./usr/include not found, preinit disabled
+  CC      lib/percpu_ida.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/inet_connection_sock.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+-- KernelSU-Next Git repo detected at: /root/lineage_kernel_9820/KernelSU-Next
+-- KernelSU-Next version: 33315
+-- KernelSU-Next tag: v3.4.0-legacy
+-- KernelSU-Next Manager signature size: 0x3e6
+-- KernelSU-Next Manager signature hash: 79e590113c4c4c0c222978e413a5faa801666957b1212a328e46c00c69821bf7
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+-- KernelSU-Next: Hook mode: Manual
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/bluetooth/mgmt_util.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/route.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond2lte_eur_open_19.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond2lte_eur_open_23.dtbo
+  AR      net/key/built-in.o
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond2lte_eur_open_26.dtbo
+  CC      net/ipv4/tcp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/rhashtable.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      drivers/kernelsu/supercall/supercall.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/tcp_input.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond2lte_eur_open_18.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/gen_stats.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/mpage.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/bluetooth/sco.o
+  CC      net/l2tp/l2tp_core.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/tcp_output.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/bluetooth/a2mp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/tcp_timer.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      drivers/kernelsu/feature/selinux_hide.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond2lte_eur_open_24.dtbo
+  CC      net/bluetooth/amp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/gen_estimator.o
+  CC      net/ipv6/ip6_fib.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/reciprocal_div.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/once.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/ipv6_sockglue.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc_namespace.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond2lte_eur_open_04.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/refcount.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond2lte_eur_open_20.dtbo
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyond2lte_eur_open_25.dtbo
+  AR      net/bluetooth/bluetooth.o
+  CC      fs/dlog_hook.o
+  AR      drivers/kernelsu/kernelsu.o
+  AR      net/bluetooth/built-in.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      drivers/kernelsu/built-in.o
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyondx_eur_open_00.dtbo
+  CC      lib/usercopy.o
+  CC      lib/errseq.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/l2tp/l2tp_ppp.o
+  CC      net/ipv6/ndisc.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/net_namespace.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/string_helpers.o
+  CC      lib/hexdump.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyondx_eur_open_08.dtbo
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyondx_eur_open_04.dtbo
+  CC      fs/configfs/inode.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/configfs/file.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/kstrtox.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyondx_eur_open_06.dtbo
+  CC      net/ipv6/udp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/tcp_ipv4.o
+  CC      fs/configfs/dir.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/tcp_minisocks.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/udplite.o
+  CC      lib/pci_iomap.o
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyondx_eur_open_01.dtbo
+  AR      net/l2tp/built-in.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/raw.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/icmp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/iomap_copy.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyondx_eur_open_05.dtbo
+  CC      fs/configfs/symlink.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/configfs/mount.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/configfs/item.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/secure_seq.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/devres.o
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyondx_eur_open_02.dtbo
+  CC      net/ipv4/tcp_cong.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyondx_eur_open_07.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/flow_dissector.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/sysctl_net_core.o
+  CC      lib/hweight.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/configfs/configfs.o
+  AR      fs/configfs/built-in.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/cramfs/inode.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/main.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-beyondx_eur_open_03.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ncm/ncm.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d1_eur_open_23.dtbo
+  CC      net/ipv4/tcp_metrics.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/assoc_array.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/mcast.o
+  CC      lib/list_debug.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/reassembly.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/cramfs/uncompress.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/tcp_ipv6.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/status.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/cramfs/cramfs.o
+  AR      fs/cramfs/built-in.o
+  CC      net/mac80211/driver-ops.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d1_eur_open_21.dtbo
+  CC      net/core/dev.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/crypto/crypto.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/ethtool.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/bitrev.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/rational.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/crc-ccitt.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/dev_addr_lists.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/tcp_fastopen.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/tcp_rate.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d1_eur_open_22.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/ncm/built-in.o
+  CC      net/ipv4/tcp_recovery.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/crc16.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d1_eur_open_18.dtbo
+  CC      fs/crypto/fname.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d1_eur_open_19.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d1x_kor_23.dtbo
+  HOSTCC  lib/gen_crc32table
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/tcp_ulp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/sta_info.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d1x_kor_21.dtbo
+  CC      lib/libcrc32c.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/ping.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d1x_kor_22.dtbo
+  CC      net/netlink/af_netlink.o
+  CC      fs/crypto/hkdf.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/tcp_offload.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/datagram.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/core.o
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d1x_kor_18.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/crypto/hooks.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/crypto/keyring.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/xxhash.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d1x_kor_19.dtbo
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2_eur_open_19.dtbo
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2_eur_open_18.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2_eur_open_17.dtbo
+  CC      fs/devpts/inode.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/genalloc.o
+  CC      fs/crypto/keysetup.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2_eur_open_24.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/exthdrs.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/datagram.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/crypto/keysetup_v1.o
+  CC      net/ipv4/raw.o
+  CC      net/ipv6/ip6_flowlabel.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2_eur_open_02.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/devpts/devpts.o
+  AR      fs/devpts/built-in.o
+  CC      fs/ecryptfs/dentry.o
+  CC      net/ipv6/inet6_connection_sock.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/crypto/blake2s.o
+  CC      net/netfilter/nf_log.o
+  CC      fs/ecryptfs/file.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]  CC      net/ipv6/udp_offload.o
+
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2_eur_open_22.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/crypto/policy.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netlink/genetlink.o
+  CC      lib/crypto/blake2s-generic.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/seg6.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/dst.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ecryptfs/inode.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2_eur_open_16.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/wep.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/netevent.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/crypto/bio.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/crypto/blake2s-selftest.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/fib6_notifier.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/udp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      lib/crypto/libblake2s.o
+  AR      lib/crypto/built-in.o
+  CC      net/ipv6/sysctl_net_ipv6.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/xfrm6_policy.o
+  CC      lib/lz4/lz4_compress.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_queue.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/xfrm6_state.o
+  CC      fs/ecryptfs/main.o
+clangclang: : warning: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+
+  CC      net/ipv6/xfrm6_input.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2_eur_open_21.dtbo
+  CC      net/mac80211/wpa.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/netlink/built-in.o
+  CC      net/mac80211/scan.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/crypto/inline_crypt.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/lz4/lz4_decompress.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/xfrm6_output.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/neighbour.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ecryptfs/super.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/lzo/lzo1x_compress.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/xfrm6_protocol.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/netfilter.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2_eur_open_23.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2_eur_open_20.dtbo
+  CC      fs/ecryptfs/mmap.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/lzo/lzo1x_decompress_safe.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      lib/lz4/built-in.o
+  CC      net/netfilter/nf_sockopt.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/crypto/fscrypto.o
+  AR      fs/crypto/built-in.o
+  CC      fs/ecryptfs/read_write.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/offchannel.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/erofs/super.o
+  CC      fs/ecryptfs/crypto.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/fib6_rules.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2x_eur_open_20.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      lib/lzo/lzo_compress.o
+  AR      lib/lzo/lzo_decompress.o
+  AR      lib/lzo/built-in.o
+  CC      net/packet/af_packet.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ecryptfs/keystore.o
+  CC      lib/mpi/generic_mpih-lshift.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/mpi/generic_mpih-mul1.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/proc.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/ah6.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/mpi/generic_mpih-mul2.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/erofs/inode.o
+  CC      fs/erofs/data.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ecryptfs/kthread.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nfnetlink.o
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2x_eur_open_19.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/udplite.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/mpi/generic_mpih-mul3.o
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2x_eur_open_17.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/rtnetlink.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/esp6.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/erofs/namei.o
+  CC      fs/ecryptfs/debug.o
+  CC      lib/reed_solomon/reed_solomon.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/mpi/generic_mpih-rshift.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/ipcomp6.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/udp_offload.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/xfrm6_tunnel.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/xz/xz_dec_syms.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2x_eur_open_24.dtbo
+  CC      lib/mpi/generic_mpih-sub1.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/ht.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/erofs/dir.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/ecryptfs/ecryptfs.o
+  AR      fs/ecryptfs/built-in.o
+  CC      fs/erofs/utils.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      lib/reed_solomon/built-in.o
+  CC      lib/mpi/generic_mpih-add1.o
+  CC      fs/erofs/pcpubuf.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/xz/xz_dec_stream.o
+  CC      net/netfilter/nfnetlink_queue.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nfnetlink_log.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/mpi/mpicoder.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/erofs/xattr.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/mpi/mpi-bit.o
+  CC      fs/erofs/decompressor.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2x_eur_open_16.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/xz/xz_dec_lzma2.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/erofs/zmap.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/packet/built-in.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/xz/xz_dec_bcj.o
+  CC      lib/zlib_deflate/deflate.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/erofs/zdata.o
+  CC      net/ipv4/arp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/zlib_deflate/deftree.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/agg-tx.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/tunnel6.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/mpi/mpi-cmp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/mpi/mpih-cmp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/mpi/mpih-div.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2x_eur_open_21.dtbo
+  AR      lib/xz/xz_dec.o
+  AR      lib/xz/built-in.o
+  CC      net/mac80211/agg-rx.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2x_eur_open_02.dtbo
+  CC      lib/zlib_deflate/deflate_syms.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/xfrm6_mode_transport.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/utils.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/exofs/built-in.o
+  CC      lib/mpi/mpih-mul.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_core.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/vht.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/erofs/erofs.o
+  AR      fs/erofs/built-in.o
+  CC      lib/mpi/mpi-pow.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/ibss.o
+  CC      fs/exportfs/expfs.o
+clangclang: : warning: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      lib/zlib_deflate/zlib_deflate.o
+  AR      lib/zlib_deflate/built-in.o
+  CC      lib/zlib_inflate/inffast.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2x_eur_open_18.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/balloc.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/bitmap.o
+  CC      lib/zlib_inflate/inflate.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/xfrm6_mode_tunnel.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/link_watch.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/exportfs/exportfs.o
+  AR      fs/exportfs/built-in.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/filter.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/icmp.o
+  CC      lib/mpi/mpiutil.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/zlib_inflate/infutil.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/zlib_inflate/inftrees.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2x_eur_open_22.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9820-d2x_eur_open_23.dtbo
+  CC      lib/zlib_inflate/inflate_syms.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/iface.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/rfkill/core.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/block_validity.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/xfrm6_mode_beet.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/rate.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/michael.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      lib/zlib_inflate/zlib_inflate.o
+  AR      lib/mpi/mpi.o
+  AR      lib/mpi/built-in.o
+  AR      lib/zlib_inflate/built-in.o
+  CC      lib/textsearch.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/zstd/fse_compress.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9825-f62_swa_ins_00.dtbo
+  DTC     arch/arm64/boot/dts/samsung/exynos9825-f62_swa_ins_01.dtbo
+  CC      net/mac80211/tkip.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/sock_diag.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/dir.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_standalone.o
+  CC      fs/ext4/ext4_jbd2.o
+  CC      lib/zstd/huf_compress.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/mip6.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/extents.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/rfkill/rfkill.o
+  AR      net/rfkill/built-in.o
+  DTC     arch/arm64/boot/dts/samsung/exynos9825-f62_swa_ins_02.dtbo
+  CC      net/mac80211/aes_ccm.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/netfilter/ip6_tables.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/zstd/compress.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/devinet.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  DTC     arch/arm64/boot/dts/samsung/exynos9825-f62_swa_ins_03.dtbo
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/netfilter/ip6table_filter.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/netfilter/ip6table_mangle.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_expect.o
+  CC      net/netfilter/nf_conntrack_helper.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/extents_status.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/zstd/entropy_common.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/file.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/zstd/fse_decompress.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/netfilter/ip6table_raw.o
+  CC      lib/zstd/zstd_common.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/zstd/huf_decompress.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/netfilter/nf_conntrack_l3proto_ipv6.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/aes_gcm.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/netfilter/nf_conntrack_proto_icmpv6.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/aes_cmac.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/fsmap.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/aes_gmac.o
+  CC      fs/ext4/fsync.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/netfilter/nf_nat_l3proto_ipv6.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/zstd/decompress.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/af_inet.o
+  CC      net/ipv6/netfilter/nf_nat_proto_icmpv6.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/fils_aead.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/igmp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/dev_ioctl.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_proto.o
+  CC      net/sched/sch_generic.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/hash.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/ialloc.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/cfg.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/indirect.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/f2fs/dir.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/netfilter/nf_defrag_ipv6_hooks.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/netfilter/nf_conntrack_reasm.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/netfilter/nf_socket_ipv6.o
+  CC      net/netfilter/nf_conntrack_l3proto_generic.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/tso.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/sock_reuseport.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/inline.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/ethtool.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/fat/cache.o
+  CC      net/sched/sch_mq.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/f2fs/file.o
+  CC      net/netfilter/nf_conntrack_proto_generic.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/netfilter/nf_log_ipv6.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/fib_frontend.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/fat/dir.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/sched/sch_api.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/netfilter/nf_reject_ipv6.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_proto_tcp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/inode.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/fat/fatent.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/netfilter/ip6t_rpfilter.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/fib_notifier.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/xdp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/rx.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/netfilter/ip6t_REJECT.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/unix/af_unix.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      drivers/built-in.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/wireless/core.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/fat/file.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/fat/inode.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/wireless/sysfs.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/fib_semantics.o
+  CC      net/xfrm/xfrm_policy.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/ipv6/netfilter/nf_conntrack_ipv6.o
+  AR      net/ipv6/netfilter/nf_nat_ipv6.o
+  CC      net/xfrm/xfrm_state.o
+  AR      net/ipv6/netfilter/nf_defrag_ipv6.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/ipv6/netfilter/built-in.o
+  CC      fs/f2fs/inode.o
+  CC      net/ipv6/ip6_vti.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/net-sysfs.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_proto_udp.o
+  AR      lib/zstd/zstd_compress.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/sched/sch_blackhole.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      lib/zstd/zstd_decompress.o
+  AR      lib/zstd/built-in.o
+  CC      lib/ts_kmp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/ts_bm.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/ts_fsm.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/f2fs/namei.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/sched/cls_api.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/sit.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/fat/misc.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/f2fs/hash.o
+  CC      net/sched/act_api.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/percpu_counter.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/unix/garbage.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/ioctl.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_extend.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/fib_trie.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/wireless/radiotap.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/f2fs/super.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/fat/nfs.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/net-procfs.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/sched/act_police.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/audit.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/f2fs/inline.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/spectmgmt.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/unix/sysctl_net_unix.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/ip6_tunnel.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/sched/act_gact.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/fat/xattr.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/xfrm/xfrm_hash.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/compat_audit.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/sched/act_mirred.o
+  CC      lib/swiotlb.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/fib_rules.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/tx.o
+  CC      net/sched/sch_fifo.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/wireless/util.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/fat/namei_vfat.o
+  CC      fs/ext4/mballoc.o
+  CC      net/unix/scm.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/f2fs/checkpoint.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/xfrm/xfrm_input.o
+  CC      net/netfilter/nf_conntrack_acct.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/sched/sch_htb.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/sched/sch_ingress.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/iommu-helper.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/sched/sch_prio.o
+  CC      fs/fat/namei_msdos.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/fib_notifier.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/iommu-common.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/syscall.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/addrconf_core.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/unix/unix.o
+  CC      net/core/net-traces.o
+  AR      net/unix/built-in.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/netclassid_cgroup.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_seqadj.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/fat/fat.o
+  AR      fs/fat/vfat.o
+  CC      net/ipv6/exthdrs_core.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/fat/msdos.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/fat/built-in.o
+  CC      fs/fuse/dev.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/nlattr.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/f2fs/gc.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/sched/sch_netem.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/xfrm/xfrm_output.o
+  CC      net/ipv4/inet_fragment.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/dst_cache.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/wireless/reg.o
+  CC      net/ipv4/ping.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/migrate.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/gro_cells.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/ip6_checksum.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/sched/sch_fq_codel.o
+  CC      lib/checksum.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_ecache.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_labels.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/key.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/core/bpf_sk_storage.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/mmp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/f2fs/data.o
+  CC      net/xfrm/xfrm_sysctl.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/f2fs/node.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/cpu_rmap.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/fuse/dir.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/f2fs/segment.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/move_extent.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/wireless/scan.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/sched/sch_fq.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/ip_tunnel_core.o
+  CC      lib/dynamic_queue_limits.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/ip6_icmp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/xfrm/xfrm_replay.o
+  AR      net/core/built-in.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/compat.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/glob.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/namei.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/fuse/file.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_proto_dccp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_proto_sctp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/sched/cls_u32.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/digsig.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/wireless/nl80211.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/output_core.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/util.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/f2fs/recovery.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/xfrm/xfrm_device.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/strncpy_from_user.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/gre_offload.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/sched/cls_basic.o
+  CC      fs/f2fs/shrinker.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/strnlen_user.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/wireless/mlme.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_proto_gre.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_netlink.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/net_utils.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/xfrm/xfrm_proc.o
+  CC      net/ipv4/metrics.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/sysctl_net.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/f2fs/extent_cache.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/sched/cls_cgroup.o
+  CC      net/sched/cls_bpf.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/fuse/inode.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/fuse/control.o
+  CC      fs/ext4/page-io.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/protocol.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/sg_pool.o
+  CC      net/xfrm/xfrm_algo.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/sched/ematch.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/fuse/xattr.o
+  CC      fs/ext4/readpage.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/sched/em_u32.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/f2fs/sysfs.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_amanda.o
+  CC      net/ipv4/ip_tunnel.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/fuse/acl.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_ftp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/asn1_decoder.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/incfs/data_mgmt.o
+  CC      net/ipv6/ip6_offload.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/fuse/passthrough.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/oid_registry.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/wme.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/resize.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/super.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/chan.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/sbitmap.o
+  CC      fs/f2fs/debug.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/fuse/fuse.o
+  AR      fs/fuse/built-in.o
+  CC      lib/kair.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/sched/built-in.o
+  CC      net/ipv6/tcpv6_offload.o
+  CC      net/mac80211/trace.o
+  CC      fs/incfs/format.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_h323_main.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/xfrm/xfrm_user.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/mlme.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/incfs/integrity.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/f2fs/xattr.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_h323_asn1.o
+  CC      fs/incfs/main.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/debug-snapshot.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/tdls.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/f2fs/acl.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/exthdrs_offload.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_irc.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/debug-snapshot-log.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/sysctl_net_ipv4.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/incfs/vfs.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/f2fs/verity.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/debug-snapshot-utils.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/inet6_hashtables.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/debug-snapshot-pstore.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/f2fs/compress.o
+  CC      net/ipv4/proc.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/fib_rules.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_broadcast.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/incfs/incrementalfs.o
+  AR      fs/incfs/built-in.o
+  CC      net/ipv4/gre_demux.o
+  CC      net/mac80211/ocb.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/jbd2/transaction.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/debug-snapshot-sysfs.o
+  CC      fs/jbd2/commit.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/xfrm/xfrm_ipcomp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/ip6_udp_tunnel.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/udp_tunnel.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/debug-snapshot-helper.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/symlink.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/f2fs/f2fs.o
+  CC      net/ipv4/ip_vti.o
+  AR      fs/f2fs/built-in.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/esp4.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/xfrm/xfrm_interface.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_netbios_ns.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/jbd2/recovery.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_pptp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/tunnel4.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/pm.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/rc80211_minstrel.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/sysfs.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/jbd2/checkpoint.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/wireless/ibss.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv6/mcast_snoop.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/argv_split.o
+  CC      fs/ext4/xattr.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/xfrm4_mode_transport.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/jbd2/revoke.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_conntrack_sane.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/xfrm4_mode_tunnel.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/xattr_trusted.o
+  CC      fs/jbd2/journal.o
+  CC      lib/bug.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/xfrm/built-in.o
+  CC      net/netfilter/nf_conntrack_tftp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_log_common.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/ipconfig.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/mac80211/rc80211_minstrel_ht.o
+  CC      net/ipv4/netfilter.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/chacha.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_nat_core.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/xattr_user.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/netfilter/nf_conntrack_l3proto_ipv4.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_nat_proto_unknown.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/netfilter/nf_conntrack_proto_icmp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/ipv6/ipv6.o
+  AR      net/ipv6/built-in.o
+  CC      lib/clz_tab.o
+  CC      net/ipv4/netfilter/nf_nat_l3proto_ipv4.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/netfilter/nf_nat_proto_icmp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/cmdline.o
+  CC      fs/ext4/acl.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/xattr_security.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/wireless/sme.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/cpumask.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/wireless/chan.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_nat_proto_common.o
+  CC      net/netfilter/nf_nat_proto_udp.o
+  CC      net/ipv4/netfilter/nf_defrag_ipv4.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/netfilter/nf_socket_ipv4.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ext4/verity.o
+  CC      lib/ctype.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_nat_proto_tcp.o
+  CC      net/ipv4/inet_diag.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/jbd2/jbd2.o
+  CC      lib/dec_and_lock.o
+  CC      lib/decompress.o
+  AR      fs/jbd2/built-in.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/kernfs/mount.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/wireless/ethtool.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/mac80211/mac80211.o
+  CC      lib/decompress_bunzip2.o
+  AR      net/mac80211/built-in.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/decompress_inflate.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/decompress_unlz4.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_nat_helper.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/ext4/ext4.o
+  AR      fs/ext4/built-in.o
+  CC      net/ipv4/netfilter/nf_log_ipv4.o
+  CC      net/netfilter/nf_nat_proto_dccp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/kernfs/inode.o
+  CC      fs/nls/nls_base.o
+  CC      fs/notify/fsnotify.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_nat_proto_sctp.o
+  CC      fs/kernfs/dir.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/decompress_unlzma.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_nat_redirect.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/nls/nls_cp437.o
+  CC      fs/kernfs/file.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/netfilter/nf_reject_ipv4.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_nat_amanda.o
+  CC      fs/notify/notification.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/decompress_unlzo.o
+  CC      net/ipv4/netfilter/nf_nat_h323.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_nat_ftp.o
+  CC      fs/nls/nls_iso8859-1.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/decompress_unxz.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ntfs/aops.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/kernfs/symlink.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/nls/nls_utf8.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/nf_nat_irc.o
+  CC      net/netfilter/nf_nat_tftp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/wireless/mesh.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/dump_stack.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/earlycpio.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/extable.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/wireless/ap.o
+  AR      fs/nls/built-in.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/overlayfs/super.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/notify/group.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/kernfs/built-in.o
+  CC      fs/overlayfs/namei.o
+  CC      fs/notify/mark.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/x_tables.o
+  CC      fs/notify/fdinfo.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ntfs/attrib.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/fdt.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/task_mmu.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/notify/dnotify/dnotify.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/inode.o
+  CC      lib/fdt_empty_tree.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/netfilter/nf_nat_pptp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/fdt_ro.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/fdt_rw.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/overlayfs/util.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/overlayfs/inode.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/netfilter/nf_nat_masquerade_ipv4.o
+  CC      fs/proc/root.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/pstore/inode.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/quota/dquot.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/netfilter/nf_nat_proto_gre.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/notify/dnotify/built-in.o
+  CC      net/ipv4/netfilter/ip_tables.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/notify/fanotify/built-in.o
+  CC      net/wireless/trace.o
+  CC      lib/fdt_strerror.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/notify/inotify/inotify_fsnotify.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ntfs/collate.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/notify/inotify/inotify_user.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/fdt_sw.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/overlayfs/dir.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/overlayfs/readdir.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/pstore/platform.o
+  CC      fs/proc/base.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/fdt_wip.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/wireless/ocb.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ntfs/compress.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/tcp_diag.o
+  CC      lib/flex_proportions.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/udp_diag.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/notify/inotify/built-in.o
+  AR      fs/notify/built-in.o
+  CC      fs/overlayfs/copy_up.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ramfs/inode.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/idr.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/int_sqrt.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/pstore/pmsg.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/ioremap.o
+  CC      net/ipv4/netfilter/iptable_filter.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_tcpudp.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ntfs/debug.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_mark.o
+  AR      fs/overlayfs/overlay.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ramfs/file-mmu.o
+  AR      fs/overlayfs/built-in.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ntfs/dir.o
+  CC      fs/quota/quota_v2.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/tcp_bbr.o
+  CC      fs/sdfat/sdfat.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/pstore/ram.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ntfs/file.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/pstore/ram_core.o
+  CC      fs/proc/generic.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/wireless/of.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/irq_regs.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/ramfs/ramfs.o
+  AR      fs/ramfs/built-in.o
+  CC      net/netfilter/xt_connmark.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/quota/quota_tree.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/quota/quota.o
+  CC      lib/is_single_threaded.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/klist.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/netfilter/iptable_mangle.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/pstore/pstore.o
+  CC      net/ipv4/netfilter/iptable_nat.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ntfs/index.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_nat.o
+  AR      fs/pstore/ramoops.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/pstore/built-in.o
+  CC      fs/ntfs/inode.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/kobject.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/sysfs/file.o
+  CC      fs/tracefs/inode.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/array.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/kobject_uevent.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/nmi_backtrace.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/quota/kqid.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/quota/netlink.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_CLASSIFY.o
+  CC      lib/nodemask.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/sdfat/core.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_CONNSECMARK.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/tracefs/tracefs.o
+  AR      fs/tracefs/built-in.o
+  SHIPPED fs/unicode/utf8data.h
+  CC      fs/ntfs/mft.o
+  CC      fs/unicode/utf8-core.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/netfilter/iptable_raw.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/sysfs/dir.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_CT.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/fd.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/plist.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/proc_tty.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/radix-tree.o
+  CC      lib/ratelimit.o
+  CC      net/netfilter/xt_HL.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ntfs/mst.o
+  CC      fs/unicode/utf8-norm.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/quota/built-in.o
+  CC      lib/rbtree.o
+  CC      fs/sysfs/symlink.o
+  CC      fs/sysfs/mount.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_LOG.o
+  CC      lib/seq_buf.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/netfilter/iptable_security.o
+  CC      fs/proc/cmdline.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_NETMAP.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/netfilter/ipt_ah.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_NFLOG.o
+  CC      net/netfilter/xt_NFQUEUE.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/sysfs/group.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ntfs/namei.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/consoles.o
+  CC      lib/sha1.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ntfs/runlist.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/wireless/cfg80211.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/wireless/built-in.o
+  CC      net/netfilter/xt_REDIRECT.o
+  AR      fs/unicode/unicode.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/unicode/built-in.o
+  CC      fs/sdfat/core_fat.o
+  CC      net/netfilter/xt_SECMARK.o
+  CC      lib/show_mem.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/tcp_bic.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/verity/enable.o
+  CC      lib/siphash.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/ntfs/super.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/cpuinfo.o
+  CC      net/ipv4/netfilter/ipt_rpfilter.o
+  CC      net/netfilter/xt_TPROXY.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_TCPMSS.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/sysfs/built-in.o
+  CC      net/netfilter/xt_TRACE.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/eventpoll.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/devices.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_IDLETIMER.o
+  CC      fs/ntfs/sysctl.o
+  CC      net/netfilter/xt_bpf.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_comment.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/string.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/sdfat/core_exfat.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/interrupts.o
+  CC      net/netfilter/xt_connbytes.o
+  CC      fs/ntfs/unistr.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_connlabel.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/tcp_cubic.o
+  CC      fs/ntfs/upcase.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/netfilter/ipt_MASQUERADE.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_connlimit.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_conntrack.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_ecn.o
+  CC      fs/verity/hash_algs.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/loadavg.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/timerqueue.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/verity/init.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/verity/measure.o
+  CC      net/ipv4/netfilter/ipt_REJECT.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/ntfs/ntfs.o
+  AR      fs/ntfs/built-in.o
+  CC      net/ipv4/netfilter/arp_tables.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/verity/open.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_hashlimit.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/anon_inodes.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/meminfo.o
+  CC      lib/vsprintf.o
+  CC      fs/sdfat/api.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/verity/verify.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/verity/signature.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/netfilter/arpt_mangle.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/tcp_westwood.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/netfilter/arptable_filter.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_helper.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_hl.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_iprange.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/sdfat/blkdev.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/ipv4/netfilter/nf_conntrack_ipv4.o
+  AR      net/ipv4/netfilter/nf_nat_ipv4.o
+  CC      fs/sdfat/fatent.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/stat.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/signalfd.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/uptime.o
+  CC      net/netfilter/xt_length.o
+  AR      fs/verity/built-in.o
+  CC      fs/timerfd.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_limit.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_mac.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/tcp_htcp.o
+  CC      fs/sdfat/amap_smart.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_owner.o
+  CC      fs/sdfat/cache.o
+  CC      fs/proc/version.o
+  CC      net/ipv4/xfrm4_policy.o
+clangclang: : warning: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/sdfat/dfr.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/sdfat/nls.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/softirqs.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/sdfat/misc.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/namespaces.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/eventfd.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_pkttype.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/self.o
+  CC      net/netfilter/xt_policy.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/ipv4/netfilter/built-in.o
+  CC      net/netfilter/xt_quota.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_quota2.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_sctp.o
+  CC      net/ipv4/xfrm4_state.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/sdfat/mpage.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/ipv4/xfrm4_input.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_socket.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_state.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_statistic.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      lib/win_minmax.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/thread_self.o
+  CC      net/netfilter/xt_string.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/uid.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/xt_time.o
+  CC      net/netfilter/xt_u32.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/sdfat/extent.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/userfaultfd.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/fslog.o
+  CC      net/netfilter/xt_domainfilter.o
+  CC      fs/sdfat/statistics.o
+  GEN     lib/crc32table.h
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      lib/lib.a
+  CC      fs/proc/proc_sysctl.o
+  CC      lib/crc32.o
+  CC      net/netfilter/xt_PRIO.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      net/netfilter/linkforward.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/netfilter/netfilter.o
+  AR      net/netfilter/nf_conntrack.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/netfilter/nf_conntrack_h323.o
+  CC      fs/proc/proc_net.o
+  AR      net/netfilter/nf_nat.o
+  CC      fs/proc/kmsg.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/aio.o
+  CC      net/ipv4/xfrm4_output.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/locks.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/compat.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/sdfat/sdfat_fs.o
+  AR      fs/sdfat/built-in.o
+  CC      fs/compat_ioctl.o
+  CC      net/ipv4/xfrm4_protocol.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/page.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/proc/proc_avc.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/ipv4/gre.o
+  EXPORTS lib/lib-ksyms.o
+  CC      fs/binfmt_script.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/binfmt_elf.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/compat_binfmt_elf.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/mbcache.o
+  CC      fs/posix_acl.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      lib/built-in.o
+  CC      fs/coredump.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/drop_caches.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  CC      fs/dcookies.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/proc/proc.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/proc/built-in.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/netfilter/built-in.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      net/ipv4/built-in.o
+  AR      net/built-in.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      fs/built-in.o
+  GEN     .version
+  CHK     include/generated/compile.h
+  UPD     include/generated/compile.h
+  CC      init/version.o
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+clang: warning: optimization flag '-fmerge-constants' is not supported [-Wignored-optimization-argument]
+  AR      init/built-in.o
+  AR      built-in.o
+  LD      vmlinux.o
+  MODPOST vmlinux.o
+WARNING: modpost: Found 1 section mismatch(es).
+To see full details build your kernel with:
+'make CONFIG_DEBUG_SECTION_MISMATCH=y'
+  KSYM    .tmp_kallsyms1.o
+  KSYM    .tmp_kallsyms2.o
+  LD      vmlinux
+  SORTEX  vmlinux
+  SYSMAP  System.map
+  OBJCOPY arch/arm64/boot/Image
+  Building modules, stage 2.
+  MODPOST 0 modules
+  GZIP    arch/arm64/boot/Image.gz
+make[1]: Leaving directory '/root/lineage_kernel_9820/out'
+[+] Kernel Image successfully built: 47M
+[3/3] Packaging boot_lineage_ksu.img via AIK...
+[H[2J[3J 
+Android Image Kitchen - RepackImg Script
+by osm0sis @ xda-developers
+ 
+Warning: Overwriting existing files!
+ 
+Packing ramdisk (as root)...
+ 
+Using compression: gzip
+ 
+Getting build information...
+kernel = boot.img-kernel
+cmdline = androidboot.super_partition=system androidboot.mode=normal
+board = SRPSD23C002KU
+base = 0x10000000
+pagesize = 2048
+kernel_offset = 0x00008000
+ramdisk_offset = 0x01000000
+second_offset = 0xf0000000
+tags_offset = 0x00000100
+os_version = 16.0.0
+os_patch_level = 2026-09
+header_version = 1
+hashtype = sha1
+ 
+Building image...
+ 
+Using format: AOSP
+ 
+Done!
+  adding: boot.img (deflated 61%)
+  adding: META-INF/ (stored 0%)
+  adding: META-INF/com/ (stored 0%)
+  adding: META-INF/com/google/ (stored 0%)
+  adding: META-INF/com/google/android/ (stored 0%)
+  adding: META-INF/com/google/android/update-binary (deflated 53%)
+  adding: META-INF/com/google/android/updater-script (deflated 66%)
+==========================================================
+=== BUILD SUCCESSFUL ===
+Raw Boot Image: /root/lineage_kernel_9820/prebuilts/boot_lineage_ksu_d2x.img
+Flashable Zip:  /root/lineage_kernel_9820/prebuilts/lineage-23.2_ksunext_d2x_signed.zip
+-rw-r--r-- 1 root root 49M Dec  8 08:24 /root/lineage_kernel_9820/prebuilts/boot_lineage_ksu_d2x.img
+-rw-r--r-- 1 root root 20M Dec  8 08:24 /root/lineage_kernel_9820/prebuilts/lineage-23.2_ksunext_d2x_signed.zip
+==========================================================
+Copied packages to scratch directory.
