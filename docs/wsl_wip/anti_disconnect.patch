@@ -1,0 +1,27 @@
+--- a/drivers/usb/gadget/configfs.c
++++ b/drivers/usb/gadget/configfs.c
+@@ -438,6 +438,12 @@ static ssize_t gadget_dev_desc_UDC_store(struct config_item *item,
+ 	mutex_lock(&gi->lock);
+ 
+ 	if (!strlen(name) || strcmp(name, "none") == 0) {
++		/* [ANTI-DISCONNECT] Headless Appliance Permanent Data Signaling */
++		pr_warn("[ANTI-DISCONNECT] BLOCKED userspace UDC unbind attempt (%s). Keeping USB gadget enabled!\n", name);
++		kfree(name);
++		mutex_unlock(&gi->lock);
++		return len;
++
+ 		ret = unregister_gadget(gi);
+ 		if (ret)
+ 			goto err;
+@@ -2215,6 +2221,11 @@ static ssize_t enable_store(struct device *pdev, struct device_attribute *attr,
+ 		set_usb_enable_state();
+ #endif
+ 	} else if (!enabled && dev->enabled) {
++		/* [ANTI-DISCONNECT] Headless Appliance Permanent Data Signaling */
++		pr_warn("[ANTI-DISCONNECT] BLOCKED userspace enable=0 attempt. Keeping USB gadget enabled!\n");
++		mutex_unlock(&dev->lock);
++		return size;
++
+ 		pr_info("usb: %s: Disconnect gadget: enabled=%d, dev->enabled=%d\n",
+ 				__func__, enabled, dev->enabled);
+ #ifdef CONFIG_USB_ANDROID_SAMSUNG_COMPOSITE
