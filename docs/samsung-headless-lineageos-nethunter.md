@@ -898,3 +898,23 @@ promptcredentialonce:i:1
 > *Certified for Production Deployment by Antigravity & Q.S@RDOR.*
 
 
+
+
+---
+
+## 16. Live Dual-Node Reconciliation & Errata (`2026-12-20` Independent Audit)
+
+An independent live hardware audit of both connected boards (`d1x` `SM-N971N` `R3CM80KNGWE` and `d2x` `SM-N976N` `R3CM802JJ4D`) surfaced the following updates to Sections 10–14 above:
+
+1. **Current Live State vs. Earlier Experimental Builds (Sections 10–14):**
+   - **Active `d2x` (`Oct 16 #2` kernel, Dec 6 clean LineageOS 23.2):** Runs `2.5 GB LZ4` ZRAM (`lzo [lz4] deflate`), `westwood` TCP CC (`bbr` and `zstd` are not compiled into the `Oct 16` kernel), `noop` UFS 3.0 scheduler (`366 MB/s` write / `711 MB/s` cold read), `persist.sys.usb.config=mtp,adb`, and `/data/adb/service.d/00_headless_appliance.sh` serving `sshd (:22)`, `dbus`, `xrdp (:3389)`, `xrdp-sesman`, and `adbd (:5555)`. `Cockpit (:9090)`, `Tailscale`, and `virgl_test_server_android` are not active on the current clean install.
+   - **Active `d1x` (`Oct 27 #3` kernel, Dec 6 clean LineageOS 23.2):** Runs a newer kernel than `d2x` with `CONFIG_TCP_CONG_BBR=y` and `CONFIG_CRYPTO_ZSTD=y` compiled in, `2.5 GB LZ4` ZRAM, `westwood` TCP CC, `noop` UFS 3.0 scheduler (`337 MB/s` write / `582 MB/s` cold read), and the same Kali `sshd`/`dbus`/`xrdp`/`xrdp-sesman` stack (plus pre-installed `/usr/local/bin/mali-*` OpenCL tools).
+2. **Wi-Fi ADB Drop Root Cause (`bcmdhd` 11-Second `DHD_PCIE_RUNTIMEPM` Sleep):**
+   - Even with `iw dev wlan0 set power_save off` and `/sys/bus/pci/devices/*/power/control = on`, Samsung's `bcmdhd` PCIe driver triggers its own internal 11-second idle suspend (`dhdpcie_bus_suspend` -> `H2D_HOST_D3_INFORM`, `__dhd_txflowcontrol: Stop Netif Queue`).
+   - **Invariant:** Use USB ADB for heavy research/flashing; over Wi-Fi, use SSH with `ServerAliveInterval 5` (or disable `DHD_PCIE_RUNTIMEPM` in future kernel builds).
+3. **Banned Cargo-Cult Hack — Fake `/dev/hidg0` & `/dev/hidg1` (`mknod c 1 3`):**
+   - Never run `mknod /dev/hidg0 c 1 3` in boot scripts: major `1`, minor `3` is `/dev/null` and silently discards writes. Real USB HID gadgets require `CONFIG_USB_CONFIGFS_F_HID=y` + ConfigFS `functions/hid.usb0`.
+4. **XRDP `xrdp-sesman` Stale PID Invariant:**
+   - Always clear `/var/run/xrdp/*.pid` and `/run/xrdp/*.pid` and ensure `/run/xrdp/sockdir` exists before launching `xrdp-sesman` (otherwise `xrdp` listens on `:3389` while `xrdp-sesman` fails silently).
+5. **Headless `dmesg` Spam (`qbt2000`):**
+   - Both `d1x` and `d2x` log `fps_qbt2000_work_func_debug` / `fps_qbt2000_ioctl: SENSOR_RESET` repeatedly on headless boards; silence in kernel source on the next clean kernel rebuild.

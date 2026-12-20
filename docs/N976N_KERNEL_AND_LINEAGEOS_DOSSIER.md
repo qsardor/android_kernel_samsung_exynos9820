@@ -57,3 +57,40 @@ Independent audit of the live `d1x` headless appliance (LineageOS 23.2 / Android
    - `/system/etc/init/headless_usb.rc` on `d1x` still hardcodes `adb` at early boot (overridden post-boot by `00_headless_appliance.sh` to `mtp,adb`).
    - `fps_qbt2000_work_func_debug` spams `dmesg` every 11s on headless boards.
    - `README.md` references `lineage-23.2` / `build_lineage.yml` / `build_lineage.sh`, whereas local repo is on branch `gorhanhee` with only `.github/workflows/build.yml`.
+
+
+---
+
+## 7. `d2x` (`SM-N976N`, `R3CM802JJ4D`) Independent Live Audit & Doc Reconciliation (2026-12-20)
+Live audit of `d2x` (`SM-N976N`, `lineage_d2x` Android 16 `BP4A.251205.006`, `4.14.356-openela-rc1 #2 Oct 16`, `ksud 3.4.2`, `headless_guardian` module, `wlan0 192.168.1.111/24`, `store_mode=1`, `airplane_mode=1`, `persist=mtp,adb`) revealed major drift between `docs/samsung-headless-lineageos-nethunter.md` (Sections 10–14) and actual live state:
+- **Doc vs. Reality Drift:**
+  - `TCP`: live was `bic` (`bbr` not compiled into `Oct 16` kernel; available: `reno bic cubic westwood htcp`) — switched live & persistently to `westwood`.
+  - `ZRAM`: live is `2.5 GB LZ4` (`lzo [lz4] deflate`), NOT `6 GB ZSTD`.
+  - `Daemons`: only `sshd (:22)`, `dbus-daemon`, `xrdp (:3389)`, `xrdp-sesman`, and `adbd (:5555)` are active; `Cockpit (:9090)`, `Tailscale`, and `virgl_test_server_android` are NOT running on the current Dec 6 clean install.
+- **Fixes Applied Live on `d2x`:**
+  - Removed fake `/dev/hidg0` & `/dev/hidg1` (`/dev/null` `1, 3`) and cleaned `/data/adb/service.d/00_headless_appliance.sh` (archived at `headless_patches/d2x_00_headless_appliance.sh`).
+  - Added `iw dev wlan0 set power_save off`, `noop` UFS scheduler (`cfq -> noop`), `westwood` TCP CC (`bic -> westwood`), and idempotent `iptables` rules (`lo`, `wlan0 192.168.1.0/24`, `tailscale0`).
+  - Confirmed `fps_qbt2000_ioctl: SENSOR_RESET` / `power_control` loop also fires in `dmesg` on `d2x` headless board.
+
+
+---
+
+## 8. Dual-Node `d1x` + `d2x` Deep Hardware & Capability Research (2026-12-20)
+Live comparative audit across both connected Exynos 9825 bare-motherboard appliances (`deep_audit_9825.sh`):
+
+| Metric / Capability | `d1x` (`SM-N971N`, `R3CM80KNGWE`) | `d2x` (`SM-N976N`, `R3CM802JJ4D`) |
+| :--- | :--- | :--- |
+| **Kernel Build** | `4.14.356-openela-rc1 #3 Oct 27` *(newer)* | `4.14.356-openela-rc1 #2 Oct 16` |
+| **CPU / SIMD** | 8c (`4x1.95 + 2x2.40 + 2x2.73 GHz`), `asimddp` + `fphp/asimdhp` + `aes/sha2` | Identical (8c, `asimddp` + `fphp/asimdhp` + `aes/sha2`) |
+| **GPU / OpenCL** | Mali-G76 MP12 (`754 MHz`), `libOpenCL.so` (`41M`), Kali `mali-*` tools present | Mali-G76 MP12 (`754 MHz`), `libOpenCL.so` (`41M`) |
+| **Dedicated NPU** | `/dev/npu_throughput`, `/dev/npu_throughput_max` | `/dev/npu_throughput`, `/dev/npu_throughput_max` |
+| **Kernel Extras** | `CONFIG_TCP_CONG_BBR=y`, `CONFIG_CRYPTO_ZSTD=y`, `OVERLAY_FS`, `NET_NS`, `PID_NS`, `VETH`, `BPF_JIT` | `OVERLAY_FS`, `NET_NS`, `PID_NS`, `VETH`, `BPF_JIT` *(no BBR / ZSTD)* |
+| **UFS 3.0 (128M)** | **336.8 MB/s** write / **581.8 MB/s** cold read (`211 GB` free) | **365.7 MB/s** write / **711.1 MB/s** cold read (`216 GB` free) |
+| **Wi-Fi 5 GHz** | `866.5 Mbps` RX / `650 Mbps` TX (`-21 dBm`), **Power save: ON** *(bug)* | `780 Mbps` RX/TX (`-19 dBm`), Power save: OFF |
+| **Battery / Temp** | `27%` Discharging (`-443 mA`), `22.5°C` (`SoC 30–32°C`), `store_mode=1` | `8%` Charging (`+206 mA`), `20.4°C` (`SoC 32–33°C`), `store_mode=1` |
+| **USB ConfigFS** | `ncm.gs9`, `rndis.gs4`, `acm.gs6`, `ffs.adb`, `ffs.mtp`, `midi.gs5` | Identical |
+
+### Key Findings & High-Value Opportunities
+1. **`d1x` Kernel Is Ahead of `d2x`:** `d1x` (`Oct 27`) already has `CONFIG_TCP_CONG_BBR=y` and `CONFIG_CRYPTO_ZSTD=y` compiled in, whereas `d2x` (`Oct 16`) does not.
+2. **2-Node Exynos 9825 Mini-Cluster Potential:** Combined **16 cores** (`asimddp` INT8 + FP16), **24 GB LPDDR4X RAM** (`~12.6 GB` free), **427 GB free UFS 3.0** (`580–711 MB/s` read), **2× Mali-G76 MP12 OpenCL**, **2× NPU**, interconnected over `780–866 Mbps` 5 GHz LAN (`192.168.1.110` <-> `192.168.1.111`) at `~21°C` — ideal for `llama.cpp` RPC distributed inference, local CI/build workers, or 24/7 self-hosted services.
+3. **Caught Live Issues:** `d1x` Wi-Fi reverted to `Power save: on` (causing `dhdpcie_bus_suspend` D3 sleeps in `dmesg`) and is discharging at `-443 mA` on its current USB port; `d2x` is at `8%` battery.

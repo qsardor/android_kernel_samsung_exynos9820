@@ -1,96 +1,58 @@
 # android_kernel_samsung_exynos9820
 
-Production-grade Linux 4.14 kernels for Samsung Exynos 9820/9825 devices, engineered for headless edge computing, LineageOS 23.2 (Android 16), Stock One UI 5.1 (Android 12), and KernelSU-Next with automated GitHub Actions CI/CD.
+Production-grade Linux 4.14 kernels and headless deployment kits for Samsung Exynos 9820/9825 devices, engineered for bare-motherboard headless appliances running LineageOS 23.2 (Android 16) or Stock One UI 5.1 (Android 12) with KernelSU-Next.
 
 [![LineageOS 23.2 CI](https://github.com/qsardor/android_kernel_samsung_exynos9820/actions/workflows/build_lineage.yml/badge.svg?branch=lineage-23.2)](https://github.com/qsardor/android_kernel_samsung_exynos9820/actions/workflows/build_lineage.yml)
-[![Stock One UI CI](https://github.com/qsardor/android_kernel_samsung_exynos9820/actions/workflows/build.yml/badge.svg?branch=susfs-next-gen)](https://github.com/qsardor/android_kernel_samsung_exynos9820/actions/workflows/build.yml)
+[![Stock One UI CI](https://github.com/qsardor/android_kernel_samsung_exynos9820/actions/workflows/build.yml/badge.svg?branch=gorhanhee)](https://github.com/qsardor/android_kernel_samsung_exynos9820/actions/workflows/build.yml)
 [![License: GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-blue.svg)](LICENSE)
 
 ---
 
 > [!IMPORTANT]
-> ### 🖥️ Headless Appliance Note & LineageOS Optimization
-> This kernel and build system are customized for a **headless Samsung Galaxy Note 10+ 5G (`SM-N976N` / `d2x`, Exynos 9825, 12 GB RAM)** operating as an autonomous, 24/7 home server with a broken or detached AMOLED display and touch digitizer.
+> ### Headless Appliance Architecture (`d2x` & `d1x`)
+> Maintained for two bare-motherboard **Exynos 9825 (12 GB LPDDR4X, UFS 3.0)** headless appliances with detached AMOLED/touch assemblies (`lcdtype=-1`):
+> - **`d2x` (`SM-N976N`, Note 10+ 5G Korea, `R3CM802JJ4D`):** LineageOS 23.2 (Android 16, `BP4A.251205.006`), `4.14.356-openela-rc1 #2 Oct 16`, `ksud 3.4.2`, `wlan0 192.168.1.111/24`.
+> - **`d1x` (`SM-N971N`, Note 10 5G Korea, `R3CM80KNGWE`):** LineageOS 23.2 (Android 16, `BP4A.251205.006`), `4.14.356-openela-rc1 #3 Oct 27`, `ksud 3.4.2`, `wlan0 192.168.1.110/24`.
 >
-> Stock firmware and generic AOSP kernels frequently fail on headless boards due to display driver panics, wake-lock stalls, and USB lockscreen drops. To make LineageOS 23.2 deployment and remote management seamless, this tree incorporates:
-> 1. **MIPI LCD Hardware Bypass (`drivers/video/fbdev/exynos/dpu20/panels/common_mipi_lcd.c`):** Neutralizes display driver panic loops when the device boots without an active AMOLED panel connected.
-> 2. **USB ConfigFS Anti-Disconnect (`drivers/usb/gadget/configfs.c`):** Blocks Android userspace lockscreen and charging policies from dropping USB data lines or unregistering UDC gadgets, guaranteeing unbroken Root ADB access over USB and Wi-Fi.
-> 3. **Normal Boot Enforcer (`boot.img-cmdline`):** Pre-injected with `androidboot.super_partition=system androidboot.mode=normal` to ensure deterministic normal boot directly from partition `boot` (`sda14`), eliminating recovery boot traps.
-> 4. **Automated AIK Repackaging:** Includes integrated Android Image Kitchen (AIK) logic to output both raw `boot.img` and flashable recovery `.zip` packages on every build.
+> Key verified headless fixes:
+> 1. **VINTF Ghost-Touch Watchdog Fix (`headless_patches/`):** Removes `vendor.lineage.touch` / `vendor.lineage.livedisplay` (via `headless_vendor_manifest.xml` bind-mount or in-place EROFS XML comment) to prevent `system_server` 66–68s watchdog soft-bootloops when `lcdtype=-1`.
+> 2. **Userspace USB `mtp,adb` Lifelines (`headless_patches/`):** Handles `sys.usb.configfs=2` + `ro.adb.secure=0` in userspace (`headless_usb.rc`, `usb_diag.sh`, and cleaned `d1x_00_headless_appliance.sh` / `d2x_00_headless_appliance.sh`). *(Note: the legacy kernel `drivers/usb/gadget/configfs.c` `[ANTI-DISCONNECT]` UDC bypass was deprecated because it broke userspace USB mode switching.)*
+> 3. **Normal Boot Enforcer & Isolated Ramdisks:** Keep `d1x` (`rsize=1344927`) and `d2x` (`rsize=1490951`, `board=""`) AIK ramdisks strictly separate; always zero `/dev/block/by-name/misc` (`sda20`) BCB before rebooting from recovery.
+> 4. **Live Hardware Audit & Dossier:** Full empirical audit (including UFS 3.0 benchmarks, Mali-G76 MP12 OpenCL, `bcmdhd` 11s `DHD_PCIE_RUNTIMEPM` Wi-Fi sleep root cause, and kernel build audit) is maintained in [`docs/N976N_KERNEL_AND_LINEAGEOS_DOSSIER.md`](docs/N976N_KERNEL_AND_LINEAGEOS_DOSSIER.md).
 
 ---
 
-## 🌳 Branch Architecture
+## Branch & Workspace Layout
 
-| Branch | Target Operating System | Linux Kernel | Toolchain | Root & Stealth Stack | CI/CD Workflow |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **`lineage-23.2`** | LineageOS 23.2 (Android 16) | `4.14.356-openela-rc1` | Neutron Clang 24 (`antman`) | KernelSU-Next v3.4.2 (Ring 0 Hooks) | [build_lineage.yml](.github/workflows/build_lineage.yml) |
-| **`susfs-next-gen`** | Stock One UI 5.1 (Android 12) | `4.14.113` | Samsung CFP Clang 6.0 + GCC 4.9 | KernelSU-Next v3.4.2 + SuSFS v1.5.5 | [build.yml](.github/workflows/build.yml) |
+| Branch / Tree | Target OS | Linux Kernel | Toolchain | Build Script / CI |
+| :--- | :--- | :--- | :--- | :--- |
+| **`gorhanhee`** *(this local Windows repo)* | Stock One UI 5.1 (Android 12) + Headless Docs/Patches | `4.14.113` | Samsung CFP Clang 6.0 + GCC 4.9 | `build_kernel.sh` / [`.github/workflows/build.yml`](.github/workflows/build.yml) |
+| **`lineage-23.2`** *(WSL2 `/root/lineage_kernel_9820` & GitHub)* | LineageOS 23.2 (Android 16) | `4.14.356-openela-rc1` | Neutron Clang 24 (`antman`) | `build_lineage.sh` / `build_lineage.yml` |
 
----
-
-## ⚡ Quick Start: Zero-Storage Cloud Build
-
-Kernel compilation is offloaded to GitHub Actions runners to preserve local disk space and compute resources.
-
-### Trigger Remote Cloud Build (GitHub CLI)
-
-```bash
-# Build LineageOS 23.2 (Android 16) Kernel for Galaxy Note 10+ 5G (d2x)
-gh workflow run "build_lineage.yml" --repo qsardor/android_kernel_samsung_exynos9820 --ref lineage-23.2 -f device=d2x
-
-# Build Stock One UI 5.1 Kernel with SuSFS for Galaxy Note 10+ 5G (d2xks)
-gh workflow run "build.yml" --repo qsardor/android_kernel_samsung_exynos9820 --ref susfs-next-gen -f device=d2xks
-
-# Download flashable artifacts from the completed run
-gh run download <RUN_ID> --repo qsardor/android_kernel_samsung_exynos9820
-```
-
-### Local Compilation (WSL2 / Linux)
-
-```bash
-# LineageOS 23.2 (automatically fetches Neutron Clang and dependencies)
-./build_lineage.sh d2x
-
-# Stock One UI (automatically fetches Samsung CFP toolchain)
-./build_kernel.sh d2xks
-```
-
-Generated flashable artifacts are located in `prebuilts/`:
-* `boot_lineage_ksu_d2x.img` (Direct fastboot / dd boot image)
-* `lineage-23.2_ksunext_d2x_signed.zip` (Recovery flashable archive)
-* `N976N_KSUN_33355_v3.4.2_SUSFS_v1.5.5.tar` (Odin AP archive for Stock)
+> [!NOTE]
+> See `docs/N976N_KERNEL_AND_LINEAGEOS_DOSSIER.md` (Sections 4, 6–8) for open build-system cleanups before cutting the next `lineage-23.2` kernel release (isolating per-device `AIK/ramdisk`, removing uncommitted `configfs.c` / `fs/read_write.c` WIP drift, silencing `fps_qbt2000` headless dmesg spam, and disabling `DHD_PCIE_RUNTIMEPM` for drop-free Wi-Fi ADB).
 
 ---
 
-## 📱 Supported Devices
+## Supported Devices
 
-| Codename | Model | SoC | Tested OS |
+| Codename | Model | SoC | Status |
 | :--- | :--- | :--- | :--- |
-| `d2x` / `d2xks` | Samsung Galaxy Note 10+ 5G (`SM-N976N`) | Exynos 9825 | LineageOS 23.2 / One UI 5.1 |
-| `d1x` / `d1xks` | Samsung Galaxy Note 10 5G (`SM-N971N`) | Exynos 9825 | LineageOS 23.2 / One UI 5.1 |
-| `d2` / `d2s` | Samsung Galaxy Note 10+ 4G (`SM-N975F`) | Exynos 9825 | LineageOS 23.2 / One UI 4.1 |
-| `d1` | Samsung Galaxy Note 10 4G (`SM-N970F`) | Exynos 9825 | LineageOS 23.2 / One UI 4.1 |
-| `beyond0lte` | Samsung Galaxy S10e (`SM-G970F`) | Exynos 9820 | LineageOS 23.2 / One UI 4.1 |
-| `beyond1lte` | Samsung Galaxy S10 (`SM-G973F`) | Exynos 9820 | LineageOS 23.2 / One UI 4.1 |
-| `beyond2lte` | Samsung Galaxy S10+ (`SM-G975F`) | Exynos 9820 | LineageOS 23.2 / One UI 4.1 |
-| `beyondx` | Samsung Galaxy S10 5G (`SM-G977B`/`N`) | Exynos 9820 | LineageOS 23.2 / One UI 4.1 |
+| `d2x` / `d2xks` | Samsung Galaxy Note 10+ 5G (`SM-N976N`) | Exynos 9825 | Live-verified headless (`LineageOS 23.2`) |
+| `d1x` / `d1xks` | Samsung Galaxy Note 10 5G (`SM-N971N`) | Exynos 9825 | Live-verified headless (`LineageOS 23.2`) |
+| `d2` / `d2s` | Samsung Galaxy Note 10+ 4G (`SM-N975F`) | Exynos 9825 | Supported |
+| `d1` | Samsung Galaxy Note 10 4G (`SM-N970F`) | Exynos 9825 | Supported |
+| `beyond0lte` / `1lte` / `2lte` / `x` | Galaxy S10e / S10 / S10+ / S10 5G | Exynos 9820 | Supported |
 
 ---
 
-## 🛠️ Key Architectural Patches
-
-* **KernelSU-Next v3.4.2 Ring 0 Hooks:** Direct manual syscall intercepts in `fs/exec.c`, `fs/open.c`, `fs/read_write.c`, `fs/stat.c`, `fs/namespace.c`, `kernel/sys.c`, `kernel/reboot.c`, and `security/selinux/hooks.c`, eliminating Kprobe and tracepoint instability on legacy 4.14 Samsung kernels.
-* **Hardware Anti-Disconnect:** Neutralizes `unregister_gadget` and userspace `enable 0` calls in `drivers/usb/gadget/configfs.c`, preventing USB data dropouts during Android keyguard / lockscreen transitions.
-* **Headless Panel Resilience:** Bypasses missing MIPI DSI panel ACK checks in `common_mipi_lcd.c`, enabling continuous headless operation without physical screens.
-* **Modern Toolchain Compatibility:** Patched `tz_deploy_tzar.c` and Broadcom `bcmdhd` Wi-Fi makefiles for error-free compilation with Clang 24.0.0 and LLVM integrated assembler.
+## Key Documentation
+- [`docs/N976N_KERNEL_AND_LINEAGEOS_DOSSIER.md`](docs/N976N_KERNEL_AND_LINEAGEOS_DOSSIER.md) — Active ground-truth engineering dossier, `d1x`/`d2x` live audits, dual-node benchmarks, and WIP kernel audit.
+- [`docs/samsung-headless-lineageos-nethunter.md`](docs/samsung-headless-lineageos-nethunter.md) — Deep post-mortem, SBOOT/Recovery invariants, Kali NetHunter chroot hardening, and `2026-12-20` errata.
+- [`docs/android-kernel-doctrine.md`](docs/android-kernel-doctrine.md) — Kernel compilation, `CONFIG_KPROBES`, vermagic, and boot verification invariants.
+- [`headless_patches/README.md`](headless_patches/README.md) — Headless USB ADB, VINTF manifest, `dm_map.c`, and audited `service.d` scripts.
 
 ---
 
-## 📜 Credits & Authorship
-
-Created by **Antigravity** & **Q.S@RDOR**.
-
-## ⚖️ License
-
-This project is open-source software licensed under the [GNU General Public License v2.0](LICENSE).
+## Credits & License
+Created by **Antigravity** & **Q.S@RDOR**. Licensed under the [GNU General Public License v2.0](LICENSE).
