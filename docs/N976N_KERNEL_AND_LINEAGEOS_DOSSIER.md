@@ -43,3 +43,17 @@ The experimental `Oct 21` rebuilds from WSL2 `/root/lineage_kernel_9820` bootloo
 - `docs/wsl_wip/` — Raw `lineage_kernel_9820_wip.patch`, `build_lineage.sh`, `anti_disconnect.patch`, and `build_d2x_clean.log`.
 
 Created by Antigravity & Q.S@RDOR
+
+
+---
+
+## 6. `d1x` (`SM-N971N`, `R3CM80KNGWE`) Independent Live Audit & Fixes (2026-12-20)
+Independent audit of the live `d1x` headless appliance (LineageOS 23.2 / Android 16, `4.14.356-openela-rc1 #3`, `ksud 3.4.2`, `12 GB RAM`) uncovered and fixed the following defects left by earlier scripts:
+1. **Fake `/dev/hidg0` & `/dev/hidg1` (`/dev/null` `1, 3`):** Earlier `00_headless_appliance.sh` ran `mknod /dev/hidg0 c 1 3` while `# CONFIG_USB_CONFIGFS_F_HID is not set` in `/proc/config.gz`. Removed fake nodes and `mknod` lines.
+2. **Dead `xrdp-sesman` (stale PID file):** `xrdp` was listening on `:3389`, but `xrdp-sesman` had not started since Nov 17 due to stale `/var/run/xrdp/xrdp-sesman.pid` / missing `/run/xrdp/sockdir`. Cleaned PID files and verified `xrdp-sesman` live alongside `xrdp`, `dbus-daemon`, and `sshd`.
+3. **Duplicate `sshd` & Non-Idempotent `iptables`:** Replaced raw `iptables -I` and double `sshd` launch with idempotent `-C || -I` rules (allowing `lo`, `wlan0 192.168.1.0/24`, and `tailscale0`) and `pgrep`-guarded single starts.
+4. **USB Mode & Storage/TCP Tuning:** Switched `persist.sys.usb.config` / `sys.usb.config` from `adb` (charging-only) to `mtp,adb`, switched UFS `sda` scheduler `cfq -> noop`, and switched TCP CC `bic -> westwood`. Clean script archived at `headless_patches/d1x_00_headless_appliance.sh`.
+5. **Remaining Kernel/Repo Discrepancies (Noted for Kernel Rebuild / `d2x` Pass):**
+   - `/system/etc/init/headless_usb.rc` on `d1x` still hardcodes `adb` at early boot (overridden post-boot by `00_headless_appliance.sh` to `mtp,adb`).
+   - `fps_qbt2000_work_func_debug` spams `dmesg` every 11s on headless boards.
+   - `README.md` references `lineage-23.2` / `build_lineage.yml` / `build_lineage.sh`, whereas local repo is on branch `gorhanhee` with only `.github/workflows/build.yml`.
